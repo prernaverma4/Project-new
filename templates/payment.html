@@ -42,7 +42,7 @@
                     <hr>
 
                     <h5>Select Payment Method</h5>
-                    <form method="POST" action="{{ url_for('main.process_payment', order_id=order.id) }}">
+                    <form method="POST" action="{{ url_for('process_payment', order_id=order.id) }}">
                         <div class="mb-3">
                             <div class="form-check mb-2">
                                 <input class="form-check-input" type="radio" name="payment_method" id="upi" value="upi" checked>
@@ -74,7 +74,7 @@
                             <button type="submit" class="btn btn-success btn-lg">
                                 <i class="fas fa-check-circle"></i> Complete Payment - ₹{{ order.total_amount }}
                             </button>
-                            <a href="{{ url_for('main.product_detail', id=order.product_id) }}" class="btn btn-secondary">
+                            <a href="{{ url_for('product_detail', id=order.product_id) }}" class="btn btn-secondary">
                                 <i class="fas fa-arrow-left"></i> Cancel
                             </a>
                         </div>

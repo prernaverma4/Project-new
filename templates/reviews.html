@@ -6,9 +6,9 @@
 <div class="container mt-4">
     <nav aria-label="breadcrumb" class="mb-3">
         <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{{ url_for('main.dashboard') }}">Dashboard</a></li>
-            <li class="breadcrumb-item"><a href="{{ url_for('main.heritage_list') }}">Heritage Sites</a></li>
-            <li class="breadcrumb-item"><a href="{{ url_for('main.heritage_detail', id=heritage_site.id) }}">{{ heritage_site.name }}</a></li>
+            <li class="breadcrumb-item"><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+            <li class="breadcrumb-item"><a href="{{ url_for('heritage_list') }}">Heritage Sites</a></li>
+            <li class="breadcrumb-item"><a href="{{ url_for('heritage_detail', id=heritage_site.id) }}">{{ heritage_site.name }}</a></li>
             <li class="breadcrumb-item active" aria-current="page">Reviews</li>
         </ol>
     </nav>
@@ -87,7 +87,7 @@
                             {% if current_user.is_authenticated %}
                                 {% if review.user_id == current_user.id %}
                                 <div class="mt-3 pt-3 border-top">
-                                    <form method="POST" action="{{ url_for('main.delete_review', id=review.id) }}" style="display: inline;">
+                                    <form method="POST" action="{{ url_for('delete_review', id=review.id) }}" style="display: inline;">
                                         <button type="submit" class="btn btn-outline-danger btn-sm"
                                                 onclick="return confirm('Delete your review?');">
                                             <i class="bi bi-trash me-1"></i>Delete My Review
@@ -96,7 +96,7 @@
                                 </div>
                                 {% elif current_user.is_admin() %}
                                 <div class="mt-3 pt-3 border-top">
-                                    <form method="POST" action="{{ url_for('main.delete_review', id=review.id) }}" style="display: inline;">
+                                    <form method="POST" action="{{ url_for('delete_review', id=review.id) }}" style="display: inline;">
                                         <button type="submit" class="btn btn-outline-danger btn-sm"
                                                 onclick="return confirm('Delete this review? (Admin action)');">
                                             <i class="bi bi-shield-exclamation me-1"></i>Delete (Admin)
@@ -115,14 +115,14 @@
                 <h4 class="alert-heading">No reviews yet!</h4>
                 <p>Be the first to review this heritage site.</p>
                 <hr>
-                <a href="{{ url_for('main.heritage_detail', id=heritage_site.id) }}" class="btn btn-primary">
+                <a href="{{ url_for('heritage_detail', id=heritage_site.id) }}" class="btn btn-primary">
                     <i class="bi bi-pencil-square me-2"></i>Write a Review
                 </a>
             </div>
             {% endif %}
             
             <div class="mt-4">
-                <a href="{{ url_for('main.heritage_detail', id=heritage_site.id) }}" class="btn btn-outline-secondary">
+                <a href="{{ url_for('heritage_detail', id=heritage_site.id) }}" class="btn btn-outline-secondary">
                     <i class="bi bi-arrow-left me-2"></i>Back to Heritage Site
                 </a>
             </div>

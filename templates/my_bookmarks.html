@@ -38,12 +38,12 @@
                             </div>
                             <div class="card-footer bg-transparent">
                                 <div class="d-flex justify-content-between">
-                                    <a href="{{ url_for('main.heritage_detail', id=site.id) }}" 
+                                    <a href="{{ url_for('heritage_detail', id=site.id) }}" 
                                        class="btn btn-sm btn-primary">
                                         <i class="fas fa-eye"></i> View Details
                                     </a>
                                     <form method="POST" 
-                                          action="{{ url_for('main.remove_bookmark', heritage_id=site.id) }}"
+                                          action="{{ url_for('remove_bookmark', heritage_id=site.id) }}"
                                           style="display: inline;">
                                         <button type="submit" 
                                                 class="btn btn-sm btn-outline-danger"
@@ -62,7 +62,7 @@
                     <h4 class="alert-heading">No bookmarks yet!</h4>
                     <p>You haven't bookmarked any heritage sites yet. Browse our collection and save your favorites for later.</p>
                     <hr>
-                    <a href="{{ url_for('main.heritage_list') }}" class="btn btn-primary">
+                    <a href="{{ url_for('heritage_list') }}" class="btn btn-primary">
                         <i class="fas fa-search"></i> Explore Heritage Sites
                     </a>
                 </div>

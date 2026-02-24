@@ -28,7 +28,7 @@
                     <p class="card-text"><strong>Stock:</strong> {{ product.stock }} available</p>
                 </div>
                 <div class="card-footer bg-white">
-                    <a href="{{ url_for('main.product_detail', id=product.id) }}" class="btn btn-primary btn-sm w-100">
+                    <a href="{{ url_for('product_detail', id=product.id) }}" class="btn btn-primary btn-sm w-100">
                         <i class="fas fa-eye"></i> View Details
                     </a>
                 </div>

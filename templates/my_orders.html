@@ -39,11 +39,11 @@
                     <td>{{ order.created_at.strftime('%Y-%m-%d') }}</td>
                     <td>
                         {% if order.payment_status == 'completed' %}
-                        <a href="{{ url_for('main.order_success', order_id=order.id) }}" class="btn btn-sm btn-info">
+                        <a href="{{ url_for('order_success', order_id=order.id) }}" class="btn btn-sm btn-info">
                             <i class="fas fa-eye"></i> View
                         </a>
                         {% else %}
-                        <a href="{{ url_for('main.payment', order_id=order.id) }}" class="btn btn-sm btn-warning">
+                        <a href="{{ url_for('payment', order_id=order.id) }}" class="btn btn-sm btn-warning">
                             <i class="fas fa-credit-card"></i> Pay Now
                         </a>
                         {% endif %}
@@ -55,7 +55,7 @@
     </div>
     {% else %}
     <div class="alert alert-info">
-        <i class="fas fa-info-circle"></i> You haven't placed any orders yet. <a href="{{ url_for('main.product_list') }}">Start shopping</a>
+        <i class="fas fa-info-circle"></i> You haven't placed any orders yet. <a href="{{ url_for('product_list') }}">Start shopping</a>
     </div>
     {% endif %}
 </div>

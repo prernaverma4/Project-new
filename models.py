@@ -357,6 +357,8 @@ class Product(db.Model):
     price = db.Column(db.Float, nullable=False)
     image_url = db.Column(db.String(500), nullable=True)
     stock = db.Column(db.Integer, default=1)
+    district = db.Column(db.String(100), nullable=True)
+    state = db.Column(db.String(100), nullable=True)  # Added for state-wide filtering
     artisan_id = db.Column(db.Integer, db.ForeignKey('artisans.id'), nullable=False)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
     updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)

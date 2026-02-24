@@ -6,8 +6,8 @@
 <div class="container-fluid px-4 py-4">
     <nav aria-label="breadcrumb" class="mb-3">
         <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{{ url_for('main.dashboard') }}">Dashboard</a></li>
-            <li class="breadcrumb-item"><a href="{{ url_for('main.heritage_list') }}">Heritage Sites</a></li>
+            <li class="breadcrumb-item"><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+            <li class="breadcrumb-item"><a href="{{ url_for('heritage_list') }}">Heritage Sites</a></li>
             <li class="breadcrumb-item active" aria-current="page">{{ site.name }}</li>
         </ol>
     </nav>
@@ -51,13 +51,13 @@
                 {% if current_user.is_authenticated %}
                     <!-- Bookmark Button -->
                     {% if is_bookmarked %}
-                    <form method="POST" action="{{ url_for('main.remove_bookmark', heritage_id=site.id) }}" style="display: inline;">
+                    <form method="POST" action="{{ url_for('remove_bookmark', heritage_id=site.id) }}" style="display: inline;">
                         <button type="submit" class="btn btn-warning">
                             <i class="bi bi-bookmark-fill me-2"></i>Bookmarked
                         </button>
                     </form>
                     {% else %}
-                    <form method="POST" action="{{ url_for('main.add_bookmark', heritage_id=site.id) }}" style="display: inline;">
+                    <form method="POST" action="{{ url_for('add_bookmark', heritage_id=site.id) }}" style="display: inline;">
                         <button type="submit" class="btn btn-outline-warning">
                             <i class="bi bi-bookmark me-2"></i>Bookmark
                         </button>
@@ -65,17 +65,17 @@
                     {% endif %}
                 {% endif %}
                 {% if site.latitude and site.longitude %}
-                <a href="{{ url_for('main.heritage_map') }}" class="btn btn-info">
+                <a href="{{ url_for('heritage_map') }}" class="btn btn-info">
                     <i class="bi bi-geo-alt-fill me-2"></i>View on Map
                 </a>
                 {% endif %}
-                <a href="{{ url_for('main.view_heritage_hotels', heritage_id=site.id) }}" class="btn btn-success">
+                <a href="{{ url_for('view_heritage_hotels', heritage_id=site.id) }}" class="btn btn-success">
                     <i class="bi bi-building me-2"></i>View Hotels
                 </a>
-                <a href="{{ url_for('main.edit_heritage', id=site.id) }}" class="btn btn-custom-primary">
+                <a href="{{ url_for('edit_heritage', id=site.id) }}" class="btn btn-custom-primary">
                     <i class="bi bi-pencil me-2"></i>Edit
                 </a>
-                <a href="{{ url_for('main.heritage_list') }}" class="btn btn-outline-secondary">
+                <a href="{{ url_for('heritage_list') }}" class="btn btn-outline-secondary">
                     <i class="bi bi-arrow-left me-2"></i>Back to list
                 </a>
             </div>
@@ -101,7 +101,7 @@
                     {% if user_review %}Edit Your Review{% else %}Write a Review{% endif %}
                 </div>
                 <div class="card-body">
-                    <form method="POST" action="{{ url_for('main.submit_review', id=site.id) }}">
+                    <form method="POST" action="{{ url_for('submit_review', id=site.id) }}">
                         <div class="mb-3">
                             <label for="rating" class="form-label">Rating *</label>
                             <select name="rating" id="rating" class="form-select" required>
@@ -126,7 +126,7 @@
                                 {% if user_review %}Update Review{% else %}Submit Review{% endif %}
                             </button>
                             {% if user_review %}
-                            <form method="POST" action="{{ url_for('main.delete_review', id=user_review.id) }}" style="display: inline;">
+                            <form method="POST" action="{{ url_for('delete_review', id=user_review.id) }}" style="display: inline;">
                                 <button type="submit" class="btn btn-outline-danger btn-sm"
                                         onclick="return confirm('Delete your review?');">
                                     <i class="bi bi-trash me-1"></i>Delete Review
@@ -174,7 +174,7 @@
                             {% endif %}
                             {% if current_user.is_authenticated and current_user.is_admin() and review.user_id != current_user.id %}
                             <div class="mt-2">
-                                <form method="POST" action="{{ url_for('main.delete_review', id=review.id) }}" style="display: inline;">
+                                <form method="POST" action="{{ url_for('delete_review', id=review.id) }}" style="display: inline;">
                                     <button type="submit" class="btn btn-outline-danger btn-sm"
                                             onclick="return confirm('Delete this review? (Admin action)');">
                                         <i class="bi bi-trash me-1"></i>Delete (Admin)
@@ -190,7 +190,7 @@
             
             {% if site.review_count > 5 %}
             <div class="text-center mt-3">
-                <a href="{{ url_for('main.view_reviews', id=site.id) }}" class="btn btn-outline-primary">
+                <a href="{{ url_for('view_reviews', id=site.id) }}" class="btn btn-outline-primary">
                     <i class="bi bi-eye me-2"></i>View All {{ site.review_count }} Reviews
                 </a>
             </div>
@@ -243,18 +243,18 @@
                                     </div>
                                 </div>
                                 {% if current_user.is_authenticated %}
-                                <a href="{{ url_for('main.book_hotel', hotel_id=hotel.id) }}" class="btn btn-custom-primary w-100">
+                                <a href="{{ url_for('book_hotel', hotel_id=hotel.id) }}" class="btn btn-custom-primary w-100">
                                     <i class="bi bi-calendar-check me-2"></i>Book Now
                                 </a>
                                 {% if current_user.is_admin() %}
                                 <div class="mt-2 d-flex gap-2">
-                                    <a href="{{ url_for('main.edit_hotel', id=hotel.id) }}" class="btn btn-sm btn-outline-secondary flex-fill">
+                                    <a href="{{ url_for('edit_hotel', id=hotel.id) }}" class="btn btn-sm btn-outline-secondary flex-fill">
                                         <i class="bi bi-pencil"></i> Edit
                                     </a>
                                 </div>
                                 {% endif %}
                                 {% else %}
-                                <a href="{{ url_for('auth.login') }}" class="btn btn-outline-primary w-100">
+                                <a href="{{ url_for('login') }}" class="btn btn-outline-primary w-100">
                                     <i class="bi bi-box-arrow-in-right me-2"></i>Login to Book
                                 </a>
                                 {% endif %}
@@ -267,7 +267,7 @@
             
             {% if current_user.is_authenticated and current_user.is_admin() %}
             <div class="text-center mt-4">
-                <a href="{{ url_for('main.add_hotel', heritage_id=site.id) }}" class="btn btn-success">
+                <a href="{{ url_for('add_hotel', heritage_id=site.id) }}" class="btn btn-success">
                     <i class="bi bi-plus-circle me-2"></i>Add New Hotel (Admin)
                 </a>
             </div>
@@ -278,7 +278,7 @@
                 <i class="bi bi-info-circle me-2"></i>
                 No hotels listed for this location yet.
                 {% if current_user.is_authenticated and current_user.is_admin() %}
-                <a href="{{ url_for('main.add_hotel', heritage_id=site.id) }}" class="alert-link">Add the first hotel</a>
+                <a href="{{ url_for('add_hotel', heritage_id=site.id) }}" class="alert-link">Add the first hotel</a>
                 {% endif %}
             </div>
             {% endif %}

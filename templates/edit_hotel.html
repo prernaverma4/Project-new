@@ -6,8 +6,8 @@
 <div class="container-fluid px-4 py-4">
     <nav aria-label="breadcrumb" class="mb-3">
         <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{{ url_for('main.dashboard') }}">Dashboard</a></li>
-            <li class="breadcrumb-item"><a href="{{ url_for('main.heritage_detail', id=hotel.heritage_id) }}">{{ hotel.heritage_site.name }}</a></li>
+            <li class="breadcrumb-item"><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+            <li class="breadcrumb-item"><a href="{{ url_for('heritage_detail', id=hotel.heritage_id) }}">{{ hotel.heritage_site.name }}</a></li>
             <li class="breadcrumb-item active" aria-current="page">Edit Hotel</li>
         </ol>
     </nav>
@@ -67,7 +67,7 @@
                             <button type="submit" class="btn btn-custom-primary">
                                 <i class="bi bi-save me-2"></i>Update Hotel
                             </button>
-                            <a href="{{ url_for('main.heritage_detail', id=hotel.heritage_id) }}" class="btn btn-custom-secondary">
+                            <a href="{{ url_for('heritage_detail', id=hotel.heritage_id) }}" class="btn btn-custom-secondary">
                                 <i class="bi bi-x-circle me-2"></i>Cancel
                             </a>
                             <button type="button" class="btn btn-danger ms-auto" data-bs-toggle="modal" data-bs-target="#deleteModal">
@@ -94,7 +94,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                <form method="POST" action="{{ url_for('main.delete_hotel', id=hotel.id) }}" style="display: inline;">
+                <form method="POST" action="{{ url_for('delete_hotel', id=hotel.id) }}" style="display: inline;">
                     <button type="submit" class="btn btn-danger">Delete Hotel</button>
                 </form>
             </div>
