@@ -4,19 +4,29 @@
    ============================================================================ */
 
 :root {
-    /* Color Palette - Inspired by Indian heritage with modern twist */
-    --primary-navy: #0A2342;
-    --secondary-teal: #2C6E7C;
-    --accent-saffron: #FF6B35;
-    --accent-gold: #D4AF37;
-    --accent-coral: #FF8C61;
-    --bg-cream: #FAF7F2;
-    --bg-light: #FFFFFF;
-    --text-dark: #1A1A2E;
-    --text-muted: #6C757D;
-    --border-color: #E8E2D5;
-    --success-green: #2D6A4F;
-    --danger-red: #C1121F;
+    /* Color Palette - Earthy Elegance (Farm Minerals Inspired) */
+    --primary-navy: #465626;
+    /* Deep Olive Green (Primary) */
+    --secondary-teal: #788554;
+    /* Lighter Olive Green (Secondary/Hover) */
+    --accent-saffron: #34431B;
+    /* Darkest Olive Green (Emphasis) */
+    --accent-gold: #FCE107;
+    /* Subtle yellow if needed, usually omitted */
+    --accent-coral: #C5D1A5;
+    /* Soft sage green (Accent) */
+    --bg-cream: #F4EDE6;
+    /* Warm Beige (Main Background) */
+    --bg-light: #FDFBFC;
+    /* Clean White/Off-white for contrast */
+    --text-dark: #2C3518;
+    /* Very dark olive for typography */
+    --text-muted: #596D3A;
+    /* Muted olive text */
+    --border-color: #D6CFC7;
+    /* Soft warm grey/beige for borders */
+    --success-green: #465626;
+    --danger-red: #8B3A3A;
 
     /* Typography */
     --font-display: 'Playfair Display', serif;
@@ -61,8 +71,9 @@ h4,
 h5,
 h6 {
     font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    font-weight: 400;
+    /* More elegant thin serifs */
+    letter-spacing: -0.01em;
 }
 
 .main-content {
@@ -270,20 +281,22 @@ h6 {
    ============================================================================ */
 
 .btn-custom-primary {
-    background: linear-gradient(135deg, var(--accent-saffron), var(--accent-coral));
+    background: var(--primary-navy);
     border: none;
-    color: white;
-    padding: 0.75rem 1.75rem;
-    border-radius: 50px;
-    font-weight: 600;
+    color: var(--bg-cream);
+    padding: 0.85rem 2rem;
+    border-radius: 4px;
+    /* Flatter, elegant pill/rectangle */
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-size: 0.9rem;
     transition: var(--transition);
-    box-shadow: var(--shadow-sm);
 }
 
 .btn-custom-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
-    color: white;
+    background: var(--accent-saffron);
+    color: var(--bg-cream);
 }
 
 .btn-custom-secondary {
@@ -515,34 +528,12 @@ h6 {
 .landing-hero-bg {
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, var(--primary-navy) 0%, var(--secondary-teal) 50%, #1a4d5c 100%);
+    background: var(--bg-cream);
     z-index: 0;
 }
 
-.landing-hero-bg::before {
-    content: '';
-    position: absolute;
-    top: -20%;
-    right: -10%;
-    width: 500px;
-    height: 500px;
-    background: var(--accent-saffron);
-    opacity: 0.12;
-    border-radius: 50%;
-}
-
-.landing-hero-bg::after {
-    content: '';
-    position: absolute;
-    bottom: -10%;
-    left: -5%;
-    width: 350px;
-    height: 350px;
-    background: var(--accent-coral);
-    opacity: 0.1;
-    border-radius: 50%;
-}
-
+/* Removed blurred orbs for elegant minimal look */
+/* Removed blurred orbs for elegant minimal look */
 .landing-hero-content {
     position: relative;
     z-index: 1;
@@ -637,38 +628,38 @@ h6 {
 }
 
 .landing-feature-card {
-    background: #fff;
-    border-radius: var(--border-radius);
-    padding: 2rem;
+    background: transparent;
+    padding: 2rem 1.5rem;
     height: 100%;
-    box-shadow: var(--shadow-sm);
-    border: 2px solid var(--border-color);
+    border: 1px solid var(--border-color);
+    border-radius: 0px;
+    /* Flat minimal editorial look */
     transition: var(--transition);
 }
 
 .landing-feature-card:hover {
-    border-color: var(--accent-saffron);
-    box-shadow: var(--shadow-md);
+    border-color: var(--primary-navy);
 }
 
 .landing-feature-icon {
-    width: 56px;
-    height: 56px;
-    border-radius: 12px;
-    background: linear-gradient(135deg, var(--accent-saffron), var(--accent-coral));
-    color: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.5rem;
-    margin-bottom: 1rem;
+    width: auto;
+    height: auto;
+    background: transparent;
+    border: none;
+    color: var(--primary-navy);
+    display: inline-flex;
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: none;
 }
 
 .landing-feature-card h3 {
     font-family: var(--font-display);
-    font-size: 1.25rem;
+    font-size: 1.8rem;
+    font-weight: 400;
     color: var(--primary-navy);
-    margin-bottom: 0.5rem;
+    margin-bottom: 1rem;
+    letter-spacing: 0;
 }
 
 .landing-feature-card p {
@@ -678,8 +669,9 @@ h6 {
 }
 
 .landing-cta-strip {
-    background: linear-gradient(90deg, var(--primary-navy), var(--secondary-teal));
-    color: #fff;
+    background: var(--primary-navy);
+    color: var(--bg-cream);
+    border-top: 1px solid var(--border-color);
 }
 
 .landing-cta-strip .btn-light:hover {

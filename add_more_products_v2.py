@@ -1,4 +1,4 @@
-from app import app, db
+from app import app, db, mongo
 from models import Artisan, Product
 
 def add_products_v2():
@@ -109,6 +109,15 @@ def add_products_v2():
                     artisan_id=mah_artisan.id
                 )
                 db.session.add(new_product)
+                db.session.commit()
+                
+                # MongoDB Insert
+                mongo_product = p_data.copy()
+                mongo_product['sql_id'] = new_product.id
+                mongo_product['artisan_id'] = mah_artisan.id
+                mongo_product['artisan_name'] = mah_artisan.name
+                mongo.db.products.insert_one(mongo_product)
+
                 print(f"Adding: {p_data['name']} ({p_data['district']})")
                 count += 1
             else:
@@ -117,9 +126,28 @@ def add_products_v2():
                 if not existing.district or existing.district != p_data['district']:
                      existing.district = p_data['district']
                      existing.state = p_data['state']
+                     db.session.commit()
                      print(f"  -> Updated location info for {p_data['name']}")
+                
+                # Update Mongo
+                mongo_existing = mongo.db.products.find_one({"sql_id": existing.id})
+                if mongo_existing:
+                     mongo.db.products.update_one(
+                         {"sql_id": existing.id},
+                         {"$set": {
+                             "district": p_data['district'],
+                             "state": p_data['state'],
+                             "price": p_data['price'],
+                             "image_url": p_data['image_url']
+                         }}
+                     )
+                else:
+                     mongo_product = p_data.copy()
+                     mongo_product['sql_id'] = existing.id
+                     mongo_product['artisan_id'] = mah_artisan.id
+                     mongo_product['artisan_name'] = mah_artisan.name
+                     mongo.db.products.insert_one(mongo_product)
 
-        db.session.commit()
         print(f"\nSuccess! Added {count} new products (Batch 2).")
 
 if __name__ == "__main__":
